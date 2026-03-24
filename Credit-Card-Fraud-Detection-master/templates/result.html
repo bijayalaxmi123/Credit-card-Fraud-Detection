@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; text-align: center; }
+        .result { font-size: 24px; margin: 20px; }
+        .fraud { color: red; }
+        .not-fraud { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Prediction Result</h1>
+    <div class="result {{ 'fraud' if result == 'Fraud' else 'not-fraud' }}">
+        The transaction is predicted as: {{ result }}
+    </div>
+    <p>Fraud Probability: {{ probability }}</p>
+
+    <h2>Model Performance Metrics (on Test Set)</h2>
+    <div class="metrics">
+        <p><strong>Accuracy:</strong> {{ accuracy }}</p>
+        <p><strong>Precision (Fraud):</strong> {{ precision }}</p>
+        <p><strong>Recall (Fraud):</strong> {{ recall }}</p>
+        <p><strong>F1-Score (Fraud):</strong> {{ f1 }}</p>
+    </div>
+
+    <a href="/">Predict Another</a>
+</body>
+</html>
